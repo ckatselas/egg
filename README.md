@@ -1,10 +1,12 @@
-# Egg Catch
+# Fox Hat
 
-A React tribute to the 1981 LCD handheld egg-catching game, with original artwork. It's built to play in an iPhone browser and is served from GitHub Pages.
+A React tribute to the 1981 LCD handheld egg-catching game. It keeps the LCD look, with original artwork in a vintage rubber-hose cartoon style. It's built to play in an iPhone browser.
+
+**Play:** https://ckatselas.github.io/egg/
 
 ## How to play
 
-Hens lay eggs that roll down four chutes. Move the fox's basket to the chute an egg is about to leave.
+Hens lay eggs that roll down four chutes. Move the fox's upside-down top hat to the chute an egg is about to leave.
 
 - Each catch scores 1 point. The game speeds up as your score rises.
 - A dropped egg hatches into a chick that runs away, and you take a miss. Three misses end the game.
@@ -16,7 +18,7 @@ Hens lay eggs that roll down four chutes. Move the fox's basket to the chute an 
 |---|---|---|
 | Upper left / lower left | left red buttons | `Q` / `A` |
 | Upper right / lower right | right red buttons | `P` / `L` |
-| Move basket | — | arrow keys |
+| Move hat | — | arrow keys |
 | Start | GAME A / GAME B | `1` / `2`, Enter |
 | Pause | switch away from the app | Space |
 
@@ -27,7 +29,7 @@ On iPhone, tap **Share → Add to Home Screen** to play full-screen without Safa
 1. Create an empty repo on GitHub, for example `egg`.
 2. Push this folder:
    ```bash
-   git init && git add . && git commit -m "Egg Catch"
+   git init && git add . && git commit -m "Fox Hat"
    git branch -M main
    git remote add origin https://github.com/<you>/egg.git
    git push -u origin main

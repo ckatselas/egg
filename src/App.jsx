@@ -3,8 +3,10 @@ import Screen from './Screen.jsx';
 import { initialState, moveBasket, startGame, tick, tickInterval } from './engine.js';
 import { playEvents, setMuted, unlock } from './sound.js';
 
-const HI_KEY = 'egg-catch-hi';
-const MUTE_KEY = 'egg-catch-muted';
+const HI_KEY = 'fox-hat-hi';
+const MUTE_KEY = 'fox-hat-muted';
+// Carry over scores saved before the rename.
+const OLD_HI_KEY = 'egg-catch-hi';
 
 function load(key, fallback) {
   try {
@@ -45,7 +47,7 @@ function Btn({ onPress, className, label, children }) {
 }
 
 export default function App() {
-  const [state, setState] = useState(() => initialState(load(HI_KEY, 0)));
+  const [state, setState] = useState(() => initialState(load(HI_KEY, load(OLD_HI_KEY, 0))));
   const ref = useRef(state);
   const [paused, setPaused] = useState(false);
   const [muted, setMutedState] = useState(() => load(MUTE_KEY, false));
@@ -159,7 +161,7 @@ export default function App() {
   return (
     <div className="device">
       <header className="brand">
-        <span className="brand-name">EGG CATCH</span>
+        <span className="brand-name">Fox Hat</span>
         <button type="button" className="mute" onClick={toggleMute} aria-label={muted ? 'Unmute' : 'Mute'}>
           {muted ? '🔇' : '🔊'}
         </button>
