@@ -181,26 +181,53 @@ button {
 /* ---------- landscape: buttons beside the screen ---------- */
 
 @media (orientation: landscape) and (max-height: 600px) {
+  /* Explicit sizes so iPhone Safari lays this out exactly like other browsers
+     (it resolves aspect-ratio + percentage heights differently). */
   .device {
+    --side: calc(max(env(safe-area-inset-left), env(safe-area-inset-right)) + 14px);
+    --pad: clamp(64px, 18vh, 96px);
+    --brand-h: 34px;
+    --game-h: 38px;
+    --scr-h: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px - var(--brand-h) - var(--game-h) - 12px);
+    --scr-w: min(calc(var(--scr-h) * 4 / 3), calc(100vw - 2 * var(--side) - 2 * var(--pad) - 36px));
     max-width: none;
-    grid-template-columns: auto 1fr auto;
-    grid-template-rows: auto 1fr auto;
+    /* same padding both sides so the notch doesn't push everything off-centre */
+    padding: calc(env(safe-area-inset-top) + 6px) var(--side) calc(env(safe-area-inset-bottom) + 8px);
+    grid-template-columns: var(--pad) 1fr var(--pad);
+    grid-template-rows: var(--brand-h) 1fr var(--game-h);
     grid-template-areas:
       'left brand right'
       'left screen right'
       'left game right';
+    justify-items: center;
     gap: 6px 18px;
-    padding-top: calc(env(safe-area-inset-top) + 6px);
-    padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+  .brand {
+    position: relative;
+    width: var(--scr-w);
+    justify-content: center;
+  }
+  .brand-name {
+    font-size: 22px;
+  }
+  .mute {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
   }
   .screen-wrap {
+    width: 100%;
     height: 100%;
     align-items: center;
+    justify-content: center;
   }
   .bezel {
-    width: auto;
-    height: 100%;
+    width: var(--scr-w);
+    height: calc(var(--scr-w) * 3 / 4);
     max-height: none;
+    aspect-ratio: auto;
+    flex: none;
   }
   .game-btns {
     flex-direction: row;
@@ -210,8 +237,8 @@ button {
     padding: 8px 10px;
   }
   .move {
-    width: clamp(64px, 18vh, 96px);
-    height: clamp(64px, 18vh, 96px);
+    width: var(--pad);
+    height: var(--pad);
   }
 }
 
