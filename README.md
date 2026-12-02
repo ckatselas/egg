@@ -2,7 +2,7 @@
 
 A React tribute to the 1981 LCD handheld egg-catching game. It keeps the LCD look, with original artwork in a vintage rubber-hose cartoon style. It's built to play in an iPhone browser.
 
-**Play:** https://ckatselas.github.io/egg/
+**Play:** https://ckatselas.github.io/fox-hat/
 
 ## How to play
 
