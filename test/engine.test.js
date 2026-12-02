@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { initialState, startGame, tick, moveBasket, STEPS, MISS_LIMIT, tickInterval } from '../src/engine.js';
+import { initialState, startGame, tick, moveHat, STEPS, MISS_LIMIT, tickInterval } from '../src/engine.js';
 
 const seq = (...vals) => {
   let i = 0;
@@ -13,7 +13,7 @@ function withEgg(state, chute, step) {
 
 test('catching an egg scores a point', () => {
   let s = startGame(initialState(), 'A');
-  s = moveBasket(s, 2);
+  s = moveHat(s, 2);
   s = withEgg(s, 2, STEPS - 1);
   s = tick(s, () => 0.99); // 0.99 → no spawn
   assert.equal(s.score, 1);
@@ -23,7 +23,7 @@ test('catching an egg scores a point', () => {
 
 test('missing an egg starts the hatch animation and adds a full miss', () => {
   let s = startGame(initialState(), 'A');
-  s = moveBasket(s, 0);
+  s = moveHat(s, 0);
   s = withEgg(s, 3, STEPS - 1);
   s = tick(s, () => 0.99);
   assert.equal(s.mode, 'missing');
@@ -33,14 +33,14 @@ test('missing an egg starts the hatch animation and adds a full miss', () => {
 
 test('a miss while the owl watches counts half', () => {
   let s = { ...startGame(initialState(), 'A'), owl: true, owlTimer: 50 };
-  s = withEgg(moveBasket(s, 0), 1, STEPS - 1);
+  s = withEgg(moveHat(s, 0), 1, STEPS - 1);
   s = tick(s, () => 0.99);
   assert.equal(s.misses, 1);
 });
 
 test('three misses ends the game; hi score kept', () => {
   let s = { ...startGame(initialState(5), 'A'), misses: MISS_LIMIT - 2, score: 12, hi: 12 };
-  s = withEgg(moveBasket(s, 0), 1, STEPS - 1);
+  s = withEgg(moveHat(s, 0), 1, STEPS - 1);
   s = tick(s, () => 0.99);
   while (s.mode === 'missing') s = tick(s);
   assert.equal(s.mode, 'over');
@@ -49,7 +49,7 @@ test('three misses ends the game; hi score kept', () => {
 
 test('reaching 200 clears misses', () => {
   let s = { ...startGame(initialState(), 'A'), score: 199, misses: 4 };
-  s = withEgg(moveBasket(s, 1), 1, STEPS - 1);
+  s = withEgg(moveHat(s, 1), 1, STEPS - 1);
   s = tick(s, () => 0.99);
   assert.equal(s.score, 200);
   assert.equal(s.misses, 0);
@@ -61,7 +61,7 @@ test('eggs never arrive at the bottom on the same tick (fair play)', () => {
   for (let i = 0; i < 600; i++) {
     const atEnd = s.eggs.filter((e) => e.step === STEPS - 1).length;
     assert.ok(atEnd <= 1, `tick ${i}: ${atEnd} eggs at chute ends`);
-    s = moveBasket(s, s.eggs.find((e) => e.step === STEPS - 1)?.chute ?? s.basket);
+    s = moveHat(s, s.eggs.find((e) => e.step === STEPS - 1)?.chute ?? s.hat);
     s = tick(s, rng);
     assert.notEqual(s.mode, 'missing', 'perfect play should never miss');
   }

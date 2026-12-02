@@ -1,6 +1,6 @@
 // Pure game logic — no React, no DOM. Every function returns a new state.
 //
-// Basket / chute positions:
+// Hat / chute positions:
 //   0 = upper-left   2 = upper-right
 //   1 = lower-left   3 = lower-right
 
@@ -19,7 +19,7 @@ export function initialState(hi = 0) {
     game: 'A',
     score: 0,
     misses: 0,
-    basket: 0,
+    hat: 0,
     eggs: [],
     sinceSpawn: 99,
     owl: false,
@@ -35,14 +35,14 @@ export function startGame(state, game) {
     ...initialState(state.hi),
     mode: 'playing',
     game,
-    basket: state.basket,
+    hat: state.hat,
     events: ['start'],
   };
 }
 
-export function moveBasket(state, pos) {
-  if (state.basket === pos) return state;
-  return { ...state, basket: pos, events: [] };
+export function moveHat(state, pos) {
+  if (state.hat === pos) return state;
+  return { ...state, hat: pos, events: [] };
 }
 
 // Milliseconds between ticks — gets faster as the score climbs.
@@ -82,7 +82,7 @@ export function tick(state, rng = Math.random) {
 
   // 2. Resolve the egg leaving the chute (spawning guarantees at most one per tick).
   for (const e of arriving) {
-    if (e.chute === state.basket) {
+    if (e.chute === state.hat) {
       const before = score;
       score = (score + 1) % 1000;
       events.push({ type: 'catch' });

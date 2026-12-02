@@ -292,10 +292,10 @@ function Score({ value }) {
 /* ---------- screen ---------- */
 
 function Screen({ state }) {
-  const { eggs, basket, mode, miss, misses, owl, score, hi, game } = state;
+  const { eggs, hat, mode, miss, misses, owl, score, hi, game } = state;
   const active = mode === 'playing' || mode === 'missing';
   const eggLit = (c, s) => eggs.some((e) => e.chute === c && e.step === s);
-  const facingLeft = basket < 2;
+  const facingLeft = hat < 2;
   const shown = mode === 'idle' ? hi : score;
 
   const missState = (i) => {
@@ -324,10 +324,10 @@ function Screen({ state }) {
       <FoxBody lit={facingLeft} />
       <FoxBody lit={!facingLeft} mirror />
       {[0, 1, 2, 3].map((p) => (
-        <Arm key={p} pos={p} lit={basket === p} />
+        <Arm key={p} pos={p} lit={hat === p} />
       ))}
       {HATS.map(([x, y], p) => (
-        <Hat key={p} x={x} y={y} lit={basket === p} />
+        <Hat key={p} x={x} y={y} lit={hat === p} />
       ))}
 
       <BrokenEgg x={104} lit={miss?.side === 'L'} />

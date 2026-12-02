@@ -1,12 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Screen from './Screen.jsx';
-import { initialState, moveBasket, startGame, tick, tickInterval } from './engine.js';
+import { initialState, moveHat, startGame, tick, tickInterval } from './engine.js';
 import { playEvents, setMuted, unlock } from './sound.js';
 
 const HI_KEY = 'fox-hat-hi';
 const MUTE_KEY = 'fox-hat-muted';
-// Carry over scores saved before the rename.
-const OLD_HI_KEY = 'egg-catch-hi';
 
 function load(key, fallback) {
   try {
@@ -47,7 +45,7 @@ function Btn({ onPress, className, label, children }) {
 }
 
 export default function App() {
-  const [state, setState] = useState(() => initialState(load(HI_KEY, load(OLD_HI_KEY, 0))));
+  const [state, setState] = useState(() => initialState(load(HI_KEY, 0)));
   const ref = useRef(state);
   const [paused, setPaused] = useState(false);
   const [muted, setMutedState] = useState(() => load(MUTE_KEY, false));
@@ -89,7 +87,7 @@ export default function App() {
       unlock();
       setPaused(false);
       if (ref.current.mode === 'over') return;
-      commit(moveBasket(ref.current, pos));
+      commit(moveHat(ref.current, pos));
     },
     [commit]
   );
@@ -109,7 +107,7 @@ export default function App() {
   useEffect(() => {
     const onKey = (e) => {
       if (e.repeat) return;
-      const b = ref.current.basket;
+      const b = ref.current.hat;
       const left = b < 2;
       const top = b % 2 === 0;
       const map = {
